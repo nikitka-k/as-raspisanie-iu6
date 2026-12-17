@@ -1,0 +1,45 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<h1>{{ title }}</h1>
+<div class="split">
+<section class="panel"><h2>{% if item_type == 'load' %}Новая заявка{% else %}Новое пожелание{% endif %}</h2>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+{% for field in form %}{% if field.name != 'slots' %}
+<div class="field" data-field="{{ field.name }}">{{ field.errors }}{{ field.label_tag }}{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>
+{% endif %}{% endfor %}
+{% if item_type == 'wish' %}
+<div class="field" data-field="slots"><h3>Сетка пар</h3>{{ form.slots.errors }}
+{% if grid %}
+<div class="scroll"><table class="pick"><thead><tr><th>Пара</th>{% for day in days %}<th scope="col">{{ day }}</th>{% endfor %}</tr></thead>
+<tbody>{% for pair, row in grid %}<tr><th scope="row">{{ pair }}</th>{% for slot, checked in row %}
+<td>{% if slot %}<label title="{{ slot }}"><input type="checkbox" name="slots" value="{{ slot.pk }}" aria-label="{{ slot }}"{% if checked %} checked{% endif %}><span aria-hidden="true">Выбрать</span></label>{% else %}—{% endif %}</td>
+{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% else %}<p>Администратор ещё не задал сетку времени.</p>{% endif %}</div>
+{% endif %}
+<button type="submit">Отправить</button>
+</form></section>
+<section class="panel"><h2>История</h2>
+{% for item in items %}
+<article class="record"><strong>{{ item }}</strong><p>{{ item.get_status_display }}{% if item.hard %} · обязательное{% endif %}</p>{% if item.review_comment %}<p>{{ item.review_comment }}</p>{% endif %}</article>
+{% empty %}<p>Здесь появятся отправленные записи и решения администратора.</p>{% endfor %}
+</section>
+</div>
+{% if item_type == 'wish' %}
+<script>
+const kind = document.getElementById('id_kind');
+const fields = {
+  slots: ['preferred', 'avoid'], day: ['free_day'], max_per_day: ['max_per_day'],
+  room: ['room'], building: ['room'], mandatory: ['preferred', 'avoid', 'free_day', 'max_per_day'],
+};
+function showParameters() {
+  for (const [field, kinds] of Object.entries(fields)) {
+    const block = document.querySelector('[data-field="' + field + '"]');
+    block.hidden = !kinds.includes(kind.value) && !block.querySelector('.errorlist');
+    for (const input of block.querySelectorAll('input, select')) input.disabled = block.hidden;
+  }
+}
+kind.addEventListener('change', showParameters);
+showParameters();
+</script>
+{% endif %}
+{% endblock %}

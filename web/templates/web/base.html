@@ -1,0 +1,31 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}АС Расписание{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'web/main.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="top"><div class="container masthead">
+<a class="brand" href="{% url 'home' %}"><span aria-hidden="true" class="mark">▦</span> АС Расписание</a>
+{% if user.is_authenticated %}
+<nav aria-label="Основное меню">
+<a href="{% url 'schedule' %}">Расписание</a>
+{% if user.access_role == 'admin' %}
+<a href="{% url 'review_queue' %}">Согласование</a><a href="{% url 'build' %}">Построение</a><a href="{% url 'versions' %}">Версии</a><a href="{% url 'admin:index' %}">Справочники</a><a href="{% url 'audit' %}">Журнал</a>
+{% elif user.access_role == 'teacher' %}
+<a href="{% url 'teacher_items' 'load' %}">Нагрузка</a><a href="{% url 'teacher_items' 'wish' %}">Пожелания</a><a href="{% url 'quality' %}">Качество</a>
+{% endif %}
+</nav>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="logout" type="submit">Выйти</button></form>
+{% endif %}
+</div></header>
+<main class="container">
+{% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer class="container footer">АС Расписание · 1.0.1</footer>
+</body>
+</html>

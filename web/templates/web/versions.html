@@ -1,0 +1,10 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<div class="pagehead"><h1>Версии расписания</h1><a class="button" href="{% url 'build' %}">Новое построение</a></div>
+<div class="panel scroll"><table><thead><tr><th>Версия</th><th>Создана</th><th>Автор</th><th>Статус</th></tr></thead><tbody>
+{% for v in versions %}<tr><td><a href="{% url 'edit_version' v.pk %}">№{{ v.pk }}</a></td>
+<td>{{ v.created_at|date:"d.m.Y H:i" }}</td><td>{{ v.author }}</td><td>
+{% if v.pk == published.pk %}Опубликована{% elif v.published_at %}Архив публикации{% else %}Черновик{% endif %}
+</td></tr>{% empty %}<tr><td colspan="4">Версий пока нет.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

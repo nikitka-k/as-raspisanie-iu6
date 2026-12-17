@@ -1,0 +1,30 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<h1>Построение расписания</h1>
+<div class="split">
+<section class="panel"><h2>Параметры</h2>
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+{% if versions %}
+<p><label for="source">Источник закреплений</label><select id="source" name="source">
+{% for v in versions %}<option value="{{ v.pk }}" {% if selected == v.pk|stringformat:"s" %}selected{% endif %}>Версия №{{ v.pk }}</option>{% endfor %}
+</select></p>{% endif %}
+<div class="formgrid">
+{% for field in settings_fields %}<div class="field">{{ field.errors }}{{ field.label_tag }}{{ field }}</div>{% endfor %}
+</div>
+{% for field in scope_fields %}
+<div class="field">{{ field.errors }}<label>{{ field }} {{ field.label }}</label>
+{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>
+{% endfor %}
+<details{% if form.errors %} open{% endif %}><summary>Веса мягких ограничений</summary><div class="formgrid">
+{% for field in weight_fields %}<div class="field">{{ field.errors }}{{ field.label_tag }}{{ field }}</div>{% endfor %}
+</div></details>
+<div class="actions"><button type="submit" class="secondary" name="action" value="check">Проверить данные</button>
+<button type="submit" name="action" value="start">Построить</button></div>
+</form>
+{% if issues %}<div class="notice error"><h3>Диагностика</h3>{% for issue in issues %}<p><strong>{{ issue.code }}</strong> · {{ issue.message }}</p><ul>{% for tip in issue.suggestions %}<li>{{ tip }}</li>{% endfor %}</ul>{% endfor %}</div>{% endif %}
+</section>
+<section class="panel"><h2>Последние задания</h2>
+{% for item in jobs %}<article class="record"><a href="{% url 'job' item.pk %}">Задание №{{ item.pk }}</a><p>{{ item.get_status_display }} · {{ item.created_at|date:"d.m.Y H:i" }}</p></article>{% empty %}<p>Заданий пока нет.</p>{% endfor %}
+</section>
+</div>
+{% endblock %}

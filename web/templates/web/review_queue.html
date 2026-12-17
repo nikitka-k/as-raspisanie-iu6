@@ -1,0 +1,13 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<h1>Согласование</h1>
+<p><a href="{% url 'catalog_import' %}">Импорт справочников CSV и XLSX</a></p>
+<div class="split equal">
+<section class="panel"><h2>Заявки на нагрузку</h2>
+{% for item in loads %}<article class="record"><a href="{% url 'review' 'load' item.pk %}">{{ item }}</a><p>{{ item.teacher }} · {{ item.get_status_display }}</p></article>{% empty %}<p>Заявок пока нет.</p>{% endfor %}
+</section>
+<section class="panel"><h2>Пожелания</h2>
+{% for item in wishes %}<article class="record"><a href="{% url 'review' 'wish' item.pk %}">{{ item }}</a><p>{{ item.teacher }} · {{ item.get_status_display }}{% if item.hard %} · обязательное{% endif %}</p></article>{% empty %}<p>Пожеланий пока нет.</p>{% endfor %}
+</section>
+</div>
+{% endblock %}

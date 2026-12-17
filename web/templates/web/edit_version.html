@@ -1,0 +1,29 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<p><a href="{% url 'versions' %}">← К версиям</a></p>
+<div class="pagehead"><h1>Версия №{{ version.pk }}</h1><div class="actions">
+<a class="button secondary" href="{% url 'version_schedule' version.pk %}">Сетка расписания</a>
+<a class="button secondary" href="{% url 'version_quality' version.pk %}">Отчёт о качестве</a>
+</div></div>
+{% if errors %}<div class="notice error" role="alert"><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+<div class="split">
+<section class="panel"><h2>Корректировка</h2>
+<form method="post">{% csrf_token %}
+<p><label for="lesson">Занятие</label><select required name="lesson" id="lesson">
+<option value="">Выберите занятие</option>
+{% for lid, label, time, room, pin in rows %}<option value="{{ lid }}"{% if selected == lid|stringformat:'s' %} selected{% endif %}>№{{ lid }} · {{ label }} · {{ time }}{% if pin %} · закреплено{% endif %}</option>{% endfor %}
+</select></p>
+<div class="formgrid"><p><label for="slot">Новая пара</label><select id="slot" name="slot">{% for id, label in slots %}<option value="{{ id }}">{{ label }}</option>{% endfor %}</select></p>
+<p><label for="room">Новая аудитория</label><select id="room" name="room">{% for room in rooms %}<option value="{{ room.id }}">{{ room.name }} · {{ room.building }}</option>{% endfor %}</select></p></div>
+<div class="actions"><button name="action" value="move">Перенести</button><button class="secondary" name="action" value="pin">Закрепить</button><button class="secondary" name="action" value="unpin">Снять закрепление</button></div>
+</form></section>
+<section class="panel"><h2>Публикация</h2>
+<p>После публикации преподаватели и студенты увидят эту версию.</p>
+<form method="post">{% csrf_token %}
+<p><label><input name="confirm" type="checkbox" value="yes" required> Подтверждаю публикацию версии №{{ version.pk }}</label></p>
+<button name="action" value="publish">Опубликовать</button>
+</form></section></div>
+<div class="panel scroll"><table><thead><tr><th>Занятие</th><th>Пара</th><th>Аудитория</th><th>Закрепление</th></tr></thead><tbody>
+{% for lid, label, time, room, pin in rows %}<tr><td>№{{ lid }} · {{ label }}</td><td>{{ time }}</td><td>{{ room.name }} · {{ room.building }}</td><td>{% if pin %}Закреплено{% else %}—{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

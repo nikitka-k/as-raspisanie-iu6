@@ -1,0 +1,16 @@
+Django==5.2.19
+argon2-cffi==25.1.0
+openpyxl==3.1.5
+reportlab==4.5.1
+python-dotenv==1.2.4
+
+# Транзитивные зависимости для воспроизводимой установки на Python 3.13 / macOS.
+asgiref==3.13.0
+sqlparse==0.6.1
+argon2-cffi-bindings==25.1.0; sys_platform == "darwin" and platform_machine == "x86_64"
+argon2-cffi-bindings==26.2.0; sys_platform != "darwin" or platform_machine != "x86_64"
+cffi==2.1.1
+pycparser==3.12
+et-xmlfile==2.0.0
+pillow==13.0.0
+charset-normalizer==3.5.3

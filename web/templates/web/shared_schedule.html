@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Расписание ИУ6 · {{ title }}</title>
+  <style>
+{{ schedule.css|safe }}
+.shared-grid .timetable-wrap {overflow-x:auto}
+.shared-grid .timetable {display:table;min-width:55rem}
+.shared-grid .timetable thead {display:table-header-group}
+.shared-grid .timetable tbody {display:table-row-group}
+.shared-grid .timetable tr {display:table-row}
+.shared-grid .timetable th, .shared-grid .timetable td {display:table-cell;width:auto}
+.shared-grid .timetable th:first-child {width:64px;text-align:center;white-space:nowrap}
+.shared-grid .timetable tbody th::before, .shared-grid .timetable td::before {content:none}
+.top [aria-current=page] {font-weight:750;text-decoration:underline}
+.version-nav {margin:0 0 16px}
+.version-nav [aria-current=page] {background:var(--pale);font-weight:750}
+  </style>
+</head>
+<body>
+<header class="top">
+  <div class="container masthead">
+    <span class="brand">Расписание ИУ6</span>
+    <nav aria-label="Разделы расписания">
+      {% for key, label, query in sections %}
+      <a href="/?{{ query }}"{% if key == mode %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="pagehead">
+    <div><p class="eyebrow">Версия №{{ schedule.version }}</p><h1>{{ title }}</h1></div>
+  </div>
+  {% if versions|length > 1 %}
+  <nav class="version-nav" aria-label="Версии расписания">
+    {% for item, query in versions %}
+    <a class="button secondary" href="/?{{ query }}"{% if item.version == schedule.version %} aria-current="page"{% endif %}>№{{ item.version }} · {% if item.exclude_labs %}без лабораторных{% else %}с лабораторными{% endif %}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  {% if schedule.placed < schedule.total %}
+  <p class="notice">Пробное расписание. Размещено {{ schedule.placed }} из {{ schedule.total }} занятий.</p>
+  {% endif %}
+  {% if schedule.labs_total %}
+  <p>Лабораторные работы в сетке · {{ schedule.labs_placed }} из {{ schedule.labs_total }}</p>
+  {% elif schedule.exclude_labs %}
+  <p>Даты лабораторных работ определяют преподаватели.</p>
+  {% endif %}
+  <form method="get" action="/" class="panel filters">
+    <input type="hidden" name="version" value="{{ schedule.version }}">
+    <input type="hidden" name="mode" value="{{ mode }}">
+    <label>Выбор<select name="entity">
+    {% for key, label in options %}<option value="{{ key }}"{% if key == entity %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></label>
+    <label>Неделя<select name="week">
+    {% for key, label in weeks %}<option value="{{ key }}"{% if key == week %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></label>
+    <button>Показать</button>
+  </form>
+  <div class="shared-grid">{% include 'web/timetable.html' %}</div>
+</main>
+</body>
+</html>

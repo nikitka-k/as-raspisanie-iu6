@@ -1,0 +1,9 @@
+{% extends 'web/base.html' %}
+{% block title %}Вход · АС Расписание{% endblock %}
+{% block content %}
+<div class="panel login"><h1>Вход в систему</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+{% if next %}<input name="next" value="{{ next }}" type="hidden">{% endif %}
+<button type="submit">Войти</button>
+</form></div>
+{% endblock %}

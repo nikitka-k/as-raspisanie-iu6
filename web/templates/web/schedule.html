@@ -1,0 +1,32 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<div class="pagehead"><div>{% if version %}<p class="eyebrow">Расписание · версия №{{ version.pk }}</p>{% endif %}<h1>{{ title|default:"Расписание" }}</h1></div>
+{% if target %}
+<div class="actions">
+{% if pk %}{% url 'version_export' pk 'pdf' as pdf_url %}{% url 'version_export' pk 'xlsx' as xlsx_url %}{% url 'version_export' pk 'ics' as ics_url %}
+{% else %}{% url 'export' 'pdf' as pdf_url %}{% url 'export' 'xlsx' as xlsx_url %}{% url 'export' 'ics' as ics_url %}{% endif %}
+<a class="button secondary" href="{{ pdf_url }}?kind={{ kind }}&amp;entity={{ entity }}&amp;week={{ period }}">PDF</a>
+<a class="button secondary" href="{{ xlsx_url }}?kind={{ kind }}&amp;entity={{ entity }}&amp;week={{ period }}">XLSX</a>
+<a class="button secondary" href="{{ ics_url }}?kind={{ kind }}&amp;entity={{ entity }}&amp;week={{ period }}">ICS</a>
+</div>{% endif %}</div>
+{% if version %}
+{% if exclude_labs %}<p class="panel">Даты лабораторных работ определяют преподаватели.</p>{% endif %}
+{% if allow_single_group_pair %}<p class="panel">В расписании возможны дни с одной парой у группы.</p>{% endif %}
+<form method="get" class="panel filters">
+{% if role == 'admin' %}
+<label>Раздел<select name="kind" id="schedule-kind">{% for id, label in kinds %}<option value="{{ id }}"{% if id == kind %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<label>Выбор<select name="entity" id="schedule-entity">{% for id, label in entities %}<option value="{{ id }}"{% if id == entity %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+{% endif %}
+<label>Неделя<select name="week"><option value="all">Все</option><option value="even"{% if period == 'even' %} selected{% endif %}>Чётная</option><option value="odd"{% if period == 'odd' %} selected{% endif %}>Нечётная</option></select></label>
+<button>Показать</button>
+</form>
+{% if target %}
+{% include 'web/timetable.html' %}
+{% else %}<p class="panel">Данных расписания для выбранного пользователя или объекта нет.</p>{% endif %}
+{% if role == 'admin' %}<script>
+document.getElementById('schedule-kind').addEventListener('change', function () {
+    document.getElementById('schedule-entity').disabled = this.value !== '{{ kind|escapejs }}';
+});
+</script>{% endif %}
+{% else %}<p class="panel">Расписание пока не опубликовано.</p>{% endif %}
+{% endblock %}

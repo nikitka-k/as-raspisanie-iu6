@@ -1,0 +1,11 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<h1>Экспорт календаря</h1>
+<section class="panel"><h2>{{ title }}</h2>
+<p>Укажите даты экспорта и понедельник, с которого начинается чётная неделя. Время занятий относится к часовому поясу Москвы.</p>
+<form method="get">
+<input name="kind" value="{{ kind }}" type="hidden"><input name="entity" value="{{ entity }}" type="hidden"><input name="week" value="{{ period }}" type="hidden">
+{{ form.as_p }}
+<button name="action" value="export">Скачать ICS</button>
+</form></section>
+{% endblock %}

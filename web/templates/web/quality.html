@@ -1,0 +1,23 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<h1>Отчёт о качестве</h1>
+{% if version %}
+<p>Версия №{{ version.pk }}</p>
+{% if report.soft %}
+<div class="cards">
+<section class="panel"><h2>Штраф</h2><p class="metric">{{ report.F }}</p><p>Размещено {{ report.placed }} из {{ report.lessons }}</p></section>
+<section class="panel"><h2>Взвешенная доля пожеланий</h2><p class="metric">{{ report.preference_percent }}%</p></section>
+<section class="panel"><h2>Окна</h2><p>Преподаватели {{ report.teacher_gaps }} · группы {{ report.group_gaps }}</p></section>
+</div>
+<section class="panel scroll"><h2>Ограничения</h2><p>{% if report.feasible %}Жёстких нарушений нет.{% else %}Есть жёсткие нарушения.{% endif %}</p>
+<table><thead><tr><th>Ограничение</th><th>Нарушений</th><th>Вес</th><th>Штраф</th></tr></thead><tbody>
+{% for row in report.soft %}<tr><td>{{ row.code }} · {{ row.name }}</td><td>{{ row.violations }}</td><td>{{ row.weight }}</td><td>{{ row.penalty }}</td></tr>{% endfor %}
+</tbody></table></section>
+{% endif %}
+<section class="panel scroll"><h2>Пожелания преподавателей</h2>
+<table><thead><tr><th>Преподаватель</th><th>Пожеланий</th><th>Удовлетворено</th><th>Окон</th></tr></thead><tbody>
+{% for t in teacher_rows %}<tr><td>{{ t.name }}</td><td>{{ t.wishes }}</td><td>{{ t.percent }}%</td><td>{{ t.gaps }}</td></tr>
+{% empty %}<tr><td colspan="4">Данных пока нет.</td></tr>{% endfor %}
+</tbody></table></section>
+{% else %}<p class="panel">Расписание пока не опубликовано.</p>{% endif %}
+{% endblock %}

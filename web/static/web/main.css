@@ -1,0 +1,104 @@
+:root {
+    color-scheme: light;
+    --ink: #20383e;
+    --muted: #536970;
+    --line: #d6e1de;
+    --bg: #eff4ef;
+    --paper: #fff;
+    --accent: #17695b;
+    --pale: #e5f2eb;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #bb550e; outline-offset: 3px; }
+.container { width: min(100% - 44px, 1250px); margin-inline: auto; }
+.top { background: #123b38; color: #fff; }
+.masthead { min-height: 68px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 22px; padding-block: 12px; }
+.top a { color: #f1faf5; text-decoration: none; }
+.top a:hover { text-decoration: underline; }
+.brand { font-size: 1.15rem; font-weight: 730; white-space: nowrap; }
+.mark { background: #b7e3bb; color: #123b38; padding: 2px 7px 4px; border-radius: 6px; margin-right: 5px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 17px; font-size: .92rem; }
+main { padding-block: 38px 20px; flex: 1; }
+.footer { border-top: 1px solid var(--line); margin-top: 36px; padding-block: 20px; color: var(--muted); font-size: .86rem; }
+h1, h2, h3 { line-height: 1.18; margin: 0 0 16px; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -.045em; margin-bottom: 25px; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 14px; overflow-wrap: anywhere; }
+p:last-child { margin-bottom: 0; }
+.eyebrow { color: var(--accent); font-size: .86rem; font-weight: 700; }
+.pagehead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; margin-bottom: 16px; }
+.pagehead h1 { margin-bottom: 0; }
+.panel { min-width: 0; background: var(--paper); border: 1px solid var(--line); padding: 23px; border-radius: 12px; margin-bottom: 16px; }
+.cards, .split { display: grid; gap: 15px; align-items: start; }
+.cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); }
+.split { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+.equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.login { max-width: 470px; margin: 6vh auto; }
+.metric { font-size: 1.8rem; font-weight: 730; }
+.field, fieldset { margin: 0 0 14px; }
+form { margin: 0; }
+input:not([type=checkbox]):not([type=radio]), select, textarea { padding: 8px 11px; color: var(--ink); font: inherit; background: #fbfdfb; border: 1px solid #93aaa4; border-radius: 6px; max-width: 100%; width: 100%; }
+input[type=checkbox] { width: 17px; height: 17px; vertical-align: middle; accent-color: var(--accent); }
+label { color: var(--ink); font-weight: 620; }
+label:has(+ input:not([type=checkbox])), label:has(+ select), label:has(+ textarea) { display: block; margin-bottom: 4px; }
+textarea { resize: vertical; min-height: 88px; }
+button, .button { display: inline-flex; align-items: center; justify-content: center; padding: 8px 15px; border-radius: 7px; background: var(--accent); color: #fff; border: 1px solid var(--accent); font: inherit; font-weight: 650; text-decoration: none; cursor: pointer; }
+button:hover, .button:hover { filter: brightness(.9); }
+.secondary { background: #f7fbf8; color: #17594e; border-color: #9ab9ae; }
+.logout { background: transparent; color: #fff; border-color: #87aea1; padding: 6px 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+form .actions { margin-top: 14px; }
+.formgrid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px 16px; }
+details { margin-block: 16px; }
+summary { cursor: pointer; color: var(--accent); font-weight: 650; margin-bottom: 12px; }
+.notice { background: var(--pale); border: 1px solid #7eaa96; border-radius: 8px; padding: 12px 16px; margin-block: 12px; }
+.error, .errorlist { color: #8b2b1c; }
+.notice.error { background: #fff3ed; border-color: #db9d89; }
+.notice ul { margin-block: 5px; }
+.record { padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.record p { color: var(--muted); margin: 4px 0 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; text-align: left; border-collapse: collapse; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--pale); color: #214840; }
+.filters { display: flex; gap: 10px 15px; flex-wrap: wrap; align-items: end; }
+.filters label { flex: 1 1 145px; max-width: 320px; }
+.pick td { text-align: center; }
+.pick label { white-space: nowrap; }
+.pick input:checked + span { font-size: 0; }
+.pick input:checked + span::after { content: "Выбрано"; font-size: .9rem; }
+.timetable-wrap { padding: 0; overflow: hidden; }
+.timetable { table-layout: fixed; }
+.timetable th:first-child { width: 46px; text-align: center; }
+.timetable td { border-right: 1px solid var(--line); }
+.timetable td, .timetable th { overflow-wrap: anywhere; }
+.unavailable { background: #f3f6f3; }
+.lesson { background: var(--pale); border-left: 3px solid #479486; padding: 7px; margin-bottom: 7px; border-radius: 5px; font-size: .89rem; }
+.lesson:last-child { margin-bottom: 0; }
+.lesson span, .lesson small { display: block; }
+.lesson small, .muted { color: var(--muted); }
+@media (max-width: 760px) {
+    .split, .equal { grid-template-columns: 1fr; }
+    .container { width: calc(100% - 28px); }
+    main { padding-top: 25px; }
+    .panel { padding: 15px; }
+    .masthead nav { order: 3; flex-basis: 100%; }
+    .timetable-wrap { padding: 0; }
+    .timetable, .timetable tbody, .timetable tr, .timetable th, .timetable td { display: block; width: 100%; }
+    .timetable thead { display: none; }
+    .timetable tbody tr { border-bottom: 1px solid var(--line); }
+    .timetable tbody tr > th:first-child { width: 100%; text-align: left; background: var(--pale); }
+    .timetable tbody tr > th::before { content: "Пара "; }
+    .timetable td { display: grid; grid-template-columns: minmax(116px, 36%) minmax(0,1fr); gap: 5px; border-right: 0; }
+    .timetable td::before { content: attr(data-day); font-weight: 640; }
+    .timetable .lesson { grid-column: 2; }
+}
+@media (max-width: 440px) { .formgrid { grid-template-columns: 1fr; } }

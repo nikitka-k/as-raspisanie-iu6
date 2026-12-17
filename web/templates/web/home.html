@@ -1,0 +1,17 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<div class="pagehead"><div><p class="eyebrow">{{ user.get_role_display }}</p><h1>{{ user.display_name|default:user.username }}</h1></div>
+<a class="button" href="{% url 'schedule' %}">Открыть расписание</a></div>
+<div class="cards">
+<section class="panel"><h2>Публикация</h2>
+{% if published %}<p>Версия №{{ published.pk }} · {{ published.published_at|date:"d.m.Y H:i" }}</p>{% else %}<p>Расписание пока не опубликовано.</p>{% endif %}
+</section>
+{% if role == 'admin' %}
+<section class="panel"><h2>На рассмотрении</h2><p class="metric">{{ pending }}</p><a href="{% url 'review_queue' %}">Заявки и пожелания</a></section>
+<section class="panel"><h2>Построение</h2>{% if job %}<p>Задание №{{ job.pk }} · {{ job.get_status_display }}</p>{% else %}<p>Построений ещё не было.</p>{% endif %}<a href="{% url 'build' %}">Параметры построения</a></section>
+{% elif role == 'teacher' %}
+<section class="panel"><h2>Заявки на нагрузку</h2>{% for item in loads %}<p>{{ item }} · {{ item.get_status_display }}</p>{% empty %}<p>Заявок пока нет.</p>{% endfor %}<a href="{% url 'teacher_items' 'load' %}">Подать заявку</a></section>
+<section class="panel"><h2>Пожелания</h2>{% for item in wishes %}<p>{{ item }} · {{ item.get_status_display }}</p>{% empty %}<p>Пожеланий пока нет.</p>{% endfor %}<a href="{% url 'teacher_items' 'wish' %}">Добавить пожелание</a></section>
+{% endif %}
+</div>
+{% endblock %}

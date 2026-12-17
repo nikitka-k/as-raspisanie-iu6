@@ -1,0 +1,25 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<p><a href="{% url 'review_queue' %}">← К согласованию</a></p>
+<h1>{{ item }}</h1>
+<div class="split equal">
+<section class="panel">
+<h2>{{ item.teacher }}</h2><p>{{ item.get_status_display }}</p>
+{% if item_type == 'load' %}
+<p>{{ item.get_weeks_display }} · {{ item.get_room_type_display }}</p>
+<p>Группы {% for group in item.groups.all %}{{ group }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+{% if item.proposed_code %}<p>Новая дисциплина · {{ item.proposed_code }} · {{ item.proposed_name }}</p>{% endif %}
+{% else %}
+{% if item.mandatory %}<p>Преподаватель запросил обязательность.</p>{% endif %}
+{% if item.hard %}<p>Действует как обязательное.</p>{% endif %}
+{% for slot in item.slots.all %}<p>{{ slot }}</p>{% endfor %}
+{% if item.day is not None %}<p>{{ item.get_day_display }}</p>{% endif %}
+{% if item.max_per_day %}<p>До {{ item.max_per_day }} занятий в день.</p>{% endif %}
+{% if item.room %}<p>{{ item.room }}</p>{% endif %}{% if item.building %}<p>Корпус {{ item.building }}</p>{% endif %}
+{% if item.comment %}<p>{{ item.comment }}</p>{% endif %}
+{% endif %}
+</section>
+<section class="panel"><h2>Решение</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Сохранить решение</button></form>
+</section></div>
+{% endblock %}

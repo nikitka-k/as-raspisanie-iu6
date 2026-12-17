@@ -1,0 +1,9 @@
+{% if military_day_label %}<p class="panel"><strong>Военная подготовка</strong> · {{ military_day_label|lower }}, весь день</p>{% endif %}
+<div class="panel timetable-wrap">
+<table class="timetable" aria-label="Сетка расписания"><thead><tr><th>Пара</th>{% for day in days %}<th scope="col">{{ day }}</th>{% endfor %}</tr></thead>
+<tbody>{% for pair, entries in rows %}<tr><th scope="row">{{ pair }}</th>{% for day, available, lessons in entries %}
+<td{% if not available %} class="unavailable"{% endif %} data-day="{{ day }}">
+{% for entry in lessons %}<article class="lesson"><strong>{{ entry.subject }}</strong><span>{{ entry.kind }} · {{ entry.time }}</span><span>{{ entry.details }}</span><span>Ауд. {{ entry.room }}</span><small>{{ entry.week }}</small></article>
+{% empty %}<span class="muted">—</span>{% endfor %}
+</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>

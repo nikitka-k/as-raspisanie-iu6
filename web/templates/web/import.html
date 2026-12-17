@@ -1,0 +1,19 @@
+{% extends 'web/base.html' %}
+{% block content %}
+<h1>Импорт справочников</h1>
+<div class="split equal">
+<section class="panel">
+{% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<p><label for="catalog">Справочник</label><select name="catalog" id="catalog" required>
+{% for kind, data in catalogs %}<option value="{{ kind }}">{{ data.0 }}</option>{% endfor %}
+</select></p>
+<p><label for="file">Файл CSV или XLSX</label><input type="file" name="file" id="file" accept=".csv,.xlsx" required></p>
+<button>Загрузить</button>
+</form>
+</section>
+<section class="panel"><h2>Заголовки файлов</h2><p>Для CSV используйте UTF-8 и разделитель «;». Дни недели задаются названием или числом от 1 до 7 с понедельника.</p>
+{% for kind, data in catalogs %}<h3>{{ data.0 }}</h3><p><code>{{ data.1|join:"; " }}</code></p>{% endfor %}
+{% if user.is_superuser %}<p>Пароль импортированного преподавателя задаётся в справочнике учётных записей.</p>{% endif %}
+</section></div>
+{% endblock %}

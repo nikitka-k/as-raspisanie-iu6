@@ -1,0 +1,23 @@
+{% extends 'web/base.html' %}
+{% block head %}{% if polling %}<meta http-equiv="refresh" content="3">{% endif %}{% endblock %}
+{% block content %}
+<p><a href="{% url 'build' %}">← К построению</a></p>
+<h1>Задание №{{ job.pk }}</h1>
+<section class="panel">
+<h2>{{ job.get_status_display }}</h2>
+{% if job.snapshot.exclude_labs %}<p>В построение включены лекции и практические занятия. Даты лабораторных определяют преподаватели.</p>{% endif %}
+{% if job.snapshot.ignore_teacher_wishes %}<p>Пожелания преподавателей не учитывались.</p>{% endif %}
+{% if job.snapshot.allow_single_group_pair %}<p>Разрешены одиночные пары у групп.</p>{% endif %}
+{% if job.result.preferred_time_exceptions %}
+<details><summary>Отклонения от предпочтительного времени · {{ job.result.preferred_time_exceptions|length }}</summary>
+<ul>{% for item in job.result.preferred_time_exceptions %}<li>{{ item.teacher }} · {{ item.slot }} · {{ item.time }} · {{ item.lesson }}</li>{% endfor %}</ul>
+</details>
+{% endif %}
+{% if job.result.total %}<p>Размещено {{ job.result.placed }} из {{ job.result.total }}{% if job.result.elapsed is not None %} · {{ job.result.elapsed|floatformat:2 }} с{% endif %}</p>{% endif %}
+{% if job.version %}<a class="button" href="{% url 'edit_version' job.version_id %}">Открыть черновик №{{ job.version_id }}</a>{% endif %}
+{% if waiting %}<form method="post" action="{% url 'stop_job' job.pk %}">{% csrf_token %}<button class="secondary">Остановить</button></form>{% elif polling %}<p>Запрошена остановка.</p>{% endif %}
+{% if job.result.issues %}<h3>Диагностика</h3>{% for issue in job.result.issues %}<p>{{ issue.message }}</p>
+{% if issue.suggestions %}<ul>{% for tip in issue.suggestions %}<li>{{ tip }}</li>{% endfor %}</ul>{% endif %}{% endfor %}{% endif %}
+{% for message in job.result.violations %}<p>{{ message }}</p>{% endfor %}
+</section>
+{% endblock %}
